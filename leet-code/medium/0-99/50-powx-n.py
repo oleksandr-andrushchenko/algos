@@ -1,18 +1,26 @@
 # Implement pow(x, n), which calculates x raised to the power n (i.e., xn).
 
+from decimal import Decimal, localcontext
+
+
 class Solution:
     def myPow(self, x: float, n: int) -> float:
-        if n < 0:
-            x = 1 / x
-            n = -n
+        with localcontext() as ctx:
+            ctx.prec = 50
 
-        result = 1.0
+            x = Decimal.from_float(x)
+            result = Decimal(1)
 
-        while n:
-            if n & 1:
-                result *= x
+            if n < 0:
+                x = 1 / x
+                n = -n
 
-            x *= x
-            n >>= 1
+            while n:
+                if n & 1:
+                    result *= x
 
-        return result
+                n >>= 1
+                if n:
+                    x *= x
+
+            return float(result)
